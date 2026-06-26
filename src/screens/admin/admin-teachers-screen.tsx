@@ -170,7 +170,7 @@ export default function AdminTeachersScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top']}>
+    <>
       {/* HEADER */}
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Manage Teachers</Text>
@@ -531,7 +531,7 @@ export default function AdminTeachersScreen() {
           </SafeAreaView>
         </View>
       </Modal>
-    </SafeAreaView>
+    </>
   );
 }
 
@@ -577,8 +577,10 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#F9FAFB',
   },
-  scrollContent: {
-    padding: 20,
+ scrollContent: {
+    paddingTop: 12,           // Reduced top padding
+    paddingHorizontal: 16,
+    paddingBottom: 100,
   },
   bottomSpacer: {
     height: 100,

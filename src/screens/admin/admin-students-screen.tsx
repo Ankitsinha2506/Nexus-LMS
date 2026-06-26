@@ -57,7 +57,7 @@ export default function AdminStudentsScreen() {
     const fullName = `${student.firstName} ${student.lastName}`.toLowerCase();
     const query = searchQuery.toLowerCase();
     const matchesSearch = fullName.includes(query) || student.email.toLowerCase().includes(query);
-    
+
     if (activeTab === 'All') return matchesSearch;
     return matchesSearch && student.status === activeTab;
   });
@@ -156,7 +156,7 @@ export default function AdminStudentsScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top']}>
+    <>
       {/* HEADER */}
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Manage Students</Text>
@@ -482,7 +482,7 @@ export default function AdminStudentsScreen() {
           </SafeAreaView>
         </View>
       </Modal>
-    </SafeAreaView>
+    </>
   );
 }
 
@@ -529,10 +529,12 @@ const styles = StyleSheet.create({
     backgroundColor: '#F9FAFB',
   },
   scrollContent: {
-    padding: 20,
+    paddingTop: 12,           // Reduced top padding
+    paddingHorizontal: 16,    // Better side padding
+    paddingBottom: 100,       // Keep space at bottom for scrolling
   },
   bottomSpacer: {
-    height: 100,
+    height: 80,
   },
   // Search bar
   searchContainer: {

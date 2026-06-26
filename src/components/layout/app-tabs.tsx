@@ -1,8 +1,7 @@
 import AdminCoursesScreen from '@/screens/admin/admin-courses-screen';
 import AdminDashboardScreen from '@/screens/admin/admin-dashboard-screen';
-import AdminStudentsScreen from '@/screens/admin/admin-students-screen';
-import AdminTeachersScreen from '@/screens/admin/admin-teachers-screen';
-import BatchesScreen from '@/screens/batches/batches-screen';
+import AdminUsersScreen from '@/screens/admin/AdminUsersScreen';
+import BatchesScreen from '@/screens/batches/batches-screen'; // already exists
 import CoursesScreen from '@/screens/courses/courses-screen';
 import HomeScreen from '@/screens/home/home-screen';
 import ProfileScreen from '@/screens/profile/profile-screen';
@@ -56,8 +55,8 @@ export default function AppTabs({ userRole, onLogout }: AppTabsProps) {
       case 'admin':
         return [
           { name: 'Dashboard', iconActive: 'home', iconInactive: 'home-outline' },
-          { name: 'Students', iconActive: 'school', iconInactive: 'school-outline' },
-          { name: 'Teachers', iconActive: 'people', iconInactive: 'people-outline' },
+          { name: 'Users', iconActive: 'people', iconInactive: 'people-outline' },     // ← Merged
+          { name: 'Batches', iconActive: 'reader', iconInactive: 'reader-outline' },  // ← New
           { name: 'Courses', iconActive: 'book', iconInactive: 'book-outline' },
           { name: 'Profile', iconActive: 'person', iconInactive: 'person-outline' },
         ];
@@ -97,8 +96,8 @@ export default function AppTabs({ userRole, onLogout }: AppTabsProps) {
     } else if (userRole === 'admin') {
       switch (activeIndex) {
         case 0: return <AdminDashboardScreen />;
-        case 1: return <AdminStudentsScreen />;
-        case 2: return <AdminTeachersScreen />;
+        case 1: return <AdminUsersScreen />;           // ← Changed
+        case 2: return <BatchesScreen />;
         case 3: return <AdminCoursesScreen />;
         case 4:
           return (
