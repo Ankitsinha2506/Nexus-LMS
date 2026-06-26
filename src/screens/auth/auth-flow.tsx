@@ -12,6 +12,7 @@ import {
   StatusBar,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { Dropdown } from 'react-native-element-dropdown';
 
 type ScreenType = 'LOGO' | 'SPLASH' | 'SIGN_IN' | 'SIGN_UP';
 
@@ -37,6 +38,16 @@ export default function AuthFlow({ onSignIn }: AuthFlowProps) {
   const [signUpCourse, setSignUpCourse] = useState('');
   const [agreeTerms, setAgreeTerms] = useState(false);
 
+
+  const courses = [
+    'Full Stack Development',
+    'Java Development',
+    'Python Development',
+    'React Native',
+    'Android Development',
+    'Data Science',
+    'UI/UX Design',
+  ];
   // Animation values
   const fadeAnim = useRef(new Animated.Value(1)).current;
   const contentTranslateY = useRef(new Animated.Value((Platform.OS as string) === 'web' ? 0 : 30)).current;
@@ -120,7 +131,7 @@ export default function AuthFlow({ onSignIn }: AuthFlowProps) {
     >
       <StatusBar barStyle="light-content" backgroundColor="#7B2CBF" />
       <View style={styles.container}>
-        
+
         {/* LOGO SCREEN (Solid Purple) */}
         {screen === 'LOGO' && (
           <Animated.View style={[styles.fullscreenCenter, { opacity: fadeAnim }]}>
@@ -144,31 +155,31 @@ export default function AuthFlow({ onSignIn }: AuthFlowProps) {
               showsVerticalScrollIndicator={false}
             >
               <View style={styles.headerSpacer} />
-              
+
               <Logo size="small" />
 
-              <Animated.View 
+              <Animated.View
                 style={[
-                  styles.card, 
+                  styles.card,
                   { transform: [{ translateY: contentTranslateY }] }
                 ]}
               >
                 {/* Form Container */}
                 <View style={styles.formContainer}>
-                  
+
                   {/* Form Header */}
                   <View style={styles.cardHeader}>
                     <View style={styles.signInBadgeCircle}>
-                      <Ionicons 
+                      <Ionicons
                         name={
-                          selectedRole === 'student' 
-                            ? 'school-outline' 
-                            : selectedRole === 'teacher' 
-                              ? 'briefcase-outline' 
+                          selectedRole === 'student'
+                            ? 'school-outline'
+                            : selectedRole === 'teacher'
+                              ? 'briefcase-outline'
                               : 'shield-checkmark-outline'
-                        } 
-                        size={20} 
-                        color="#7B2CBF" 
+                        }
+                        size={20}
+                        color="#7B2CBF"
                       />
                     </View>
                     <Text style={styles.cardTitle}>
@@ -176,7 +187,7 @@ export default function AuthFlow({ onSignIn }: AuthFlowProps) {
                     </Text>
                     <Text style={styles.cardSubtitle}>Welcome back! Please sign in to continue.</Text>
                   </View>
-                  
+
                   {/* Role Selector Container */}
                   <View style={styles.roleSelectorContainer}>
                     <Text style={styles.roleSelectorLabel}>I am signing in as:</Text>
@@ -192,16 +203,16 @@ export default function AuthFlow({ onSignIn }: AuthFlowProps) {
                             ]}
                             onPress={() => setSelectedRole(role)}
                           >
-                            <Ionicons 
+                            <Ionicons
                               name={
-                                role === 'student' 
-                                  ? 'school-outline' 
-                                  : role === 'teacher' 
-                                    ? 'briefcase-outline' 
+                                role === 'student'
+                                  ? 'school-outline'
+                                  : role === 'teacher'
+                                    ? 'briefcase-outline'
                                     : 'shield-checkmark-outline'
-                              } 
-                              size={14} 
-                              color={isActive ? '#FFFFFF' : '#6B7280'} 
+                              }
+                              size={14}
+                              color={isActive ? '#FFFFFF' : '#6B7280'}
                             />
                             <Text style={[
                               styles.rolePillText,
@@ -245,14 +256,14 @@ export default function AuthFlow({ onSignIn }: AuthFlowProps) {
                         value={signInPassword}
                         onChangeText={setSignInPassword}
                       />
-                      <TouchableOpacity 
+                      <TouchableOpacity
                         onPress={() => setSignInShowPassword(!signInShowPassword)}
                         style={styles.eyeIcon}
                       >
-                        <Ionicons 
-                          name={signInShowPassword ? "eye-off-outline" : "eye-outline"} 
-                          size={20} 
-                          color="#9CA3AF" 
+                        <Ionicons
+                          name={signInShowPassword ? "eye-off-outline" : "eye-outline"}
+                          size={20}
+                          color="#9CA3AF"
                         />
                       </TouchableOpacity>
                     </View>
@@ -260,7 +271,7 @@ export default function AuthFlow({ onSignIn }: AuthFlowProps) {
 
                   {/* Remember Me & Forgot Password */}
                   <View style={styles.rowBetween}>
-                    <TouchableOpacity 
+                    <TouchableOpacity
                       style={styles.checkboxRow}
                       onPress={() => setRememberMe(!rememberMe)}
                     >
@@ -275,7 +286,7 @@ export default function AuthFlow({ onSignIn }: AuthFlowProps) {
                   </View>
 
                   {/* Sign In Button */}
-                  <TouchableOpacity 
+                  <TouchableOpacity
                     style={styles.primaryButton}
                     onPress={handleSignInSubmit}
                   >
@@ -286,8 +297,8 @@ export default function AuthFlow({ onSignIn }: AuthFlowProps) {
                   <View style={styles.footerRow}>
                     <Text style={styles.footerText}>
                       Want to start learning?{' '}
-                      <Text 
-                        style={styles.footerLinkText} 
+                      <Text
+                        style={styles.footerLinkText}
                         onPress={() => transitionTo('SIGN_UP')}
                       >
                         Enquiry Form
@@ -302,8 +313,8 @@ export default function AuthFlow({ onSignIn }: AuthFlowProps) {
               <View style={styles.demoBox}>
                 <Ionicons name="information-circle-outline" size={14} color="#FFB703" />
                 <Text style={styles.demoBoxText}>
-                  {selectedRole === 'teacher' 
-                    ? 'Demo: priya.sharma@nexus.com / teacher123' 
+                  {selectedRole === 'teacher'
+                    ? 'Demo: priya.sharma@nexus.com / teacher123'
                     : selectedRole === 'admin'
                       ? 'Demo: admin@nexus.com / admin123'
                       : 'Demo: student@nexus.com / student123'}
@@ -324,12 +335,12 @@ export default function AuthFlow({ onSignIn }: AuthFlowProps) {
               showsVerticalScrollIndicator={false}
             >
               <View style={styles.headerSpacer} />
-              
+
               <Logo size="small" />
 
-              <Animated.View 
+              <Animated.View
                 style={[
-                  styles.card, 
+                  styles.card,
                   { transform: [{ translateY: contentTranslateY }] }
                 ]}
               >
@@ -341,7 +352,7 @@ export default function AuthFlow({ onSignIn }: AuthFlowProps) {
 
                 {/* Form Container */}
                 <View style={styles.formContainer}>
-                  
+
                   {/* Full Name Input */}
                   <View style={styles.inputGroup}>
                     <Text style={styles.inputLabel}>Full Name</Text>
@@ -407,21 +418,29 @@ export default function AuthFlow({ onSignIn }: AuthFlowProps) {
                   {/* Course Input */}
                   <View style={styles.inputGroup}>
                     <Text style={styles.inputLabel}>Course</Text>
-                    <View style={styles.inputWrapper}>
-                      <TextInput
-                        style={styles.input}
-                        placeholder="Select Courses"
-                        placeholderTextColor="#9CA3AF"
-                        value={signUpCourse}
-                        onChangeText={setSignUpCourse}
-                        editable={false} // Make it look like a dropdown
-                      />
-                      <Ionicons name="chevron-down-outline" size={20} color="#9CA3AF" />
-                    </View>
+
+                    <Dropdown
+                      style={styles.dropdown}
+                      placeholderStyle={styles.placeholderStyle}
+                      selectedTextStyle={styles.selectedTextStyle}
+                      iconStyle={styles.iconStyle}
+                      data={courses.map(course => ({
+                        label: course,
+                        value: course,
+                      }))}
+                      maxHeight={250}
+                      labelField="label"
+                      valueField="value"
+                      placeholder="Select Course"
+                      value={signUpCourse}
+                      onChange={item => {
+                        setSignUpCourse(item.value);
+                      }}
+                    />
                   </View>
 
                   {/* Agreement checkbox */}
-                  <TouchableOpacity 
+                  <TouchableOpacity
                     style={[styles.checkboxRow, styles.alignItemsStart]}
                     onPress={() => setAgreeTerms(!agreeTerms)}
                   >
@@ -434,7 +453,7 @@ export default function AuthFlow({ onSignIn }: AuthFlowProps) {
                   </TouchableOpacity>
 
                   {/* Create Account Button */}
-                  <TouchableOpacity 
+                  <TouchableOpacity
                     style={styles.primaryButton}
                     onPress={handleSignUpSubmit}
                   >
@@ -447,8 +466,8 @@ export default function AuthFlow({ onSignIn }: AuthFlowProps) {
                   <View style={styles.footerRow}>
                     <Text style={styles.footerText}>
                       Already have an account?{' '}
-                      <Text 
-                        style={styles.footerLinkText} 
+                      <Text
+                        style={styles.footerLinkText}
                         onPress={() => transitionTo('SIGN_IN')}
                       >
                         Sign In
@@ -784,4 +803,27 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '500',
   },
+  dropdown: {
+  height: 52,
+  borderWidth: 1,
+  borderColor: '#E5E7EB',
+  borderRadius: 14,
+  backgroundColor: '#F9FAFB',
+  paddingHorizontal: 16,
+},
+
+placeholderStyle: {
+  fontSize: 15,
+  color: '#9CA3AF',
+},
+
+selectedTextStyle: {
+  fontSize: 15,
+  color: '#1F2937',
+},
+
+iconStyle: {
+  width: 20,
+  height: 20,
+},
 });
