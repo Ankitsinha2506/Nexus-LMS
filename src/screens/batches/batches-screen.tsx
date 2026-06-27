@@ -384,7 +384,7 @@ const styles = StyleSheet.create({
   statsRow: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    backgroundColor: '#FFF',
+    backgroundColor: '#EFF6FF',
     borderRadius: 12,
     padding: 12,
     marginBottom: 20,
